@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif">
+  <title>Container diagram for the order platform</title>
+  <desc>Seven containers. The customer uses the web app, which calls the order API. The order API writes to the orders database and publishes events to the bus. The bus delivers to billing and to the mailer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <g class="node external" id="customer">
+    <rect x="40" y="70" width="150" height="80" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="115" y="105" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Customer</text>
+    <text x="115" y="125" font-size="11" text-anchor="middle" fill="#475569">person, external</text>
+  </g>
+
+  <g class="node" id="web">
+    <rect x="250" y="70" width="150" height="80" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="325" y="105" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Web app</text>
+    <text x="325" y="125" font-size="11" text-anchor="middle" fill="#475569">browser bundle</text>
+  </g>
+
+  <g class="node" id="api">
+    <rect x="460" y="70" width="150" height="80" rx="6" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+    <text x="535" y="105" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Order API</text>
+    <text x="535" y="125" font-size="11" text-anchor="middle" fill="#475569">service, 3 replicas</text>
+  </g>
+
+  <g class="node" id="db">
+    <rect x="670" y="70" width="150" height="80" rx="6" fill="#dcfce7" stroke="#334155" stroke-width="2"/>
+    <text x="745" y="105" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Orders DB</text>
+    <text x="745" y="125" font-size="11" text-anchor="middle" fill="#475569">postgres, one primary</text>
+  </g>
+
+  <g class="node" id="bus">
+    <rect x="460" y="240" width="150" height="80" rx="6" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+    <text x="535" y="275" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Event bus</text>
+    <text x="535" y="295" font-size="11" text-anchor="middle" fill="#475569">topic per domain event</text>
+  </g>
+
+  <g class="node" id="billing">
+    <rect x="670" y="240" width="150" height="80" rx="6" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+    <text x="745" y="275" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Billing</text>
+    <text x="745" y="295" font-size="11" text-anchor="middle" fill="#475569">service, one replica</text>
+  </g>
+
+  <g class="node" id="mailer">
+    <rect x="40" y="390" width="150" height="80" rx="6" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+    <text x="115" y="425" font-size="14" font-weight="bold" text-anchor="middle" fill="#0f172a">Mailer</text>
+    <text x="115" y="445" font-size="11" text-anchor="middle" fill="#475569">service, one replica</text>
+  </g>
+
+  <g class="edge" id="e1">
+    <title>uses</title>
+    <line x1="190" y1="110" x2="242" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="216" y="100" font-size="12" text-anchor="middle" fill="#334155">uses</text>
+  </g>
+
+  <g class="edge" id="e2">
+    <title>calls over https</title>
+    <line x1="400" y1="110" x2="452" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="426" y="100" font-size="12" text-anchor="middle" fill="#334155">calls</text>
+  </g>
+
+  <g class="edge" id="e3">
+    <title>reads and writes</title>
+    <line x1="610" y1="110" x2="662" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="636" y="100" font-size="12" text-anchor="middle" fill="#334155">writes</text>
+  </g>
+
+  <g class="edge" id="e4">
+    <title>publishes events</title>
+    <line x1="535" y1="150" x2="535" y2="232" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="543" y="196" font-size="12" fill="#334155">publishes</text>
+  </g>
+
+  <g class="edge" id="e5">
+    <title>delivers to</title>
+    <line x1="610" y1="280" x2="662" y2="280" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="636" y="270" font-size="12" text-anchor="middle" fill="#334155">delivers</text>
+  </g>
+
+  <g class="edge" id="e6">
+    <title>delivers to</title>
+    <line x1="460" y1="290" x2="198" y2="430" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="300" y="350" font-size="12" text-anchor="middle" fill="#334155">delivers</text>
+  </g>
+
+  <g class="legend" id="legend">
+    <rect x="670" y="390" width="190" height="90" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="682" y="412" font-size="12" fill="#0f172a">Solid: a container we run</text>
+    <text x="682" y="432" font-size="12" fill="#0f172a">Dashed: outside our control</text>
+    <text x="682" y="452" font-size="12" fill="#0f172a">Arrow: who calls whom</text>
+  </g>
+</svg>
