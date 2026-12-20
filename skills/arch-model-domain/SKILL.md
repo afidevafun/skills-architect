@@ -1,5 +1,5 @@
 ---
-name: model-domain
+name: arch-model-domain
 description: Name domain boundaries and invariants before any schema. Use when naming the parts of a system, splitting a monolith, or deciding what one service owns.
 ---
 
@@ -15,7 +15,7 @@ Names the concepts, the invariants that must always hold, and the boundaries whe
 
 ## Do not use when
 
-- The domain is modeled and unchanged. Go to `design-module-boundaries`.
+- The domain is modeled and unchanged. Go to `arch-design-module-boundaries`.
 - The work is a field addition inside an existing entity.
 
 ## Steps

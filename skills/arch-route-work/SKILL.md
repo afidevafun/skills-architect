@@ -1,5 +1,5 @@
 ---
-name: route-work
+name: arch-route-work
 description: Route a design request to its skill, artifact and proof. Use when design work starts, when a request could take two paths, or when scope or evidence changes.
 ---
 
@@ -29,28 +29,28 @@ Every skill here produces a file. Name it, and name the check that shows the fil
 - **Artifact:** the path under `docs/architecture/`.
 - **Proof:** the check that reads it. A file that exists is not proof that its content is correct.
 
-If no artifact can be named, the request is not ready. It goes to `interview-constraints` first.
+If no artifact can be named, the request is not ready. It goes to `arch-interview-constraints` first.
 
 ## Step 3: Pick the skill
 
 | The request is | Skill | Artifact |
 |---|---|---|
-| Requirements, hard limits, non-negotiables are unclear | `interview-constraints` | `docs/architecture/constraints.md` |
-| Availability, latency, scale, cost, security, maintainability need numbers | `define-quality-attributes` | `docs/architecture/quality-attributes.md` |
-| Where the domain boundaries and invariants are | `model-domain` | `docs/architecture/domain.md` |
-| Which module depends on which, and who may know what | `design-module-boundaries` | `docs/architecture/building-blocks.md` |
-| A contract between two modules or services, and how it changes | `design-interfaces` | `docs/architecture/contracts.md` |
-| Schema, storage choice, consistency, migration and rollback | `design-data` | `docs/architecture/data.md` |
-| A choice between technologies, frameworks or services | `choose-technology` | `docs/architecture/technology.md` |
-| A design that needs attacking before it is locked | `stress-test-design` | `docs/architecture/reviews/<date>-<topic>.md` |
-| A decision whose change would reach other systems | `assess-blast-radius` | `docs/architecture/reviews/<date>-<topic>-blast-radius.md` |
-| A design to judge against the quality scenarios | `review-architecture` | `docs/architecture/reviews/<date>-review.md` |
-| An architectural rule that should be enforced, not documented | `define-fitness-functions` | `scripts/arch-check.sh` and `docs/architecture/fitness.md` |
-| A picture of the system: context, containers, components | `diagram-system` | `docs/architecture/diagrams/*.svg` |
-| A picture of a flow, or how data moves | `diagram-flow` | `docs/architecture/diagrams/flow-*.svg` |
-| A decision worth preserving with its alternatives | `record-decision` | `docs/architecture/decisions/ADR-<n>-<slug>.md` |
+| Requirements, hard limits, non-negotiables are unclear | `arch-interview-constraints` | `docs/architecture/constraints.md` |
+| Availability, latency, scale, cost, security, maintainability need numbers | `arch-define-quality-attributes` | `docs/architecture/quality-attributes.md` |
+| Where the domain boundaries and invariants are | `arch-model-domain` | `docs/architecture/domain.md` |
+| Which module depends on which, and who may know what | `arch-design-module-boundaries` | `docs/architecture/building-blocks.md` |
+| A contract between two modules or services, and how it changes | `arch-design-interfaces` | `docs/architecture/contracts.md` |
+| Schema, storage choice, consistency, migration and rollback | `arch-design-data` | `docs/architecture/data.md` |
+| A choice between technologies, frameworks or services | `arch-choose-technology` | `docs/architecture/technology.md` |
+| A design that needs attacking before it is locked | `arch-stress-test-design` | `docs/architecture/reviews/<date>-<topic>.md` |
+| A decision whose change would reach other systems | `arch-assess-blast-radius` | `docs/architecture/reviews/<date>-<topic>-blast-radius.md` |
+| A design to judge against the quality scenarios | `arch-review-architecture` | `docs/architecture/reviews/<date>-review.md` |
+| An architectural rule that should be enforced, not documented | `arch-define-fitness-functions` | `scripts/arch-check.sh` and `docs/architecture/fitness.md` |
+| A picture of the system: context, containers, components | `arch-diagram-system` | `docs/architecture/diagrams/*.svg` |
+| A picture of a flow, or how data moves | `arch-diagram-flow` | `docs/architecture/diagrams/flow-*.svg` |
+| A decision worth preserving with its alternatives | `arch-record-decision` | `docs/architecture/decisions/ADR-<n>-<slug>.md` |
 
-Route to one primary skill. Add `record-decision` when the choice would be expensive to reverse, and `diagram-system` when the result changes what someone else must understand.
+Route to one primary skill. Add `arch-record-decision` when the choice would be expensive to reverse, and `arch-diagram-system` when the result changes what someone else must understand.
 
 ## Step 4: Write the work list
 
@@ -72,7 +72,7 @@ One line per unit, in `docs/architecture/plan.md`:
 
 - No artifact before a restated request and a named check.
 - One primary skill per request. A design that needs five skills in one turn was not restated tightly enough.
-- A decision that changes an external contract, a schema or a dependency direction routes through `record-decision` in the same change.
+- A decision that changes an external contract, a schema or a dependency direction routes through `arch-record-decision` in the same change.
 - Assumptions go in the work list, marked as assumptions.
 
 ## Exit criteria
@@ -89,7 +89,7 @@ One line per unit, in `docs/architecture/plan.md`:
 - Drawing before the artifact and its check are named.
 - A work list whose proof is "the document exists".
 - An index that points at a file nobody wrote.
-- A design decision taken inside a diagram with no `record-decision`.
+- A design decision taken inside a diagram with no `arch-record-decision`.
 - Re-routing every turn instead of working the list.
 
 ## Common rationalizations

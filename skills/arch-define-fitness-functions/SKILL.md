@@ -1,5 +1,5 @@
 ---
-name: define-fitness-functions
+name: arch-define-fitness-functions
 description: Turn an architecture rule into a check that fails in CI. Use when a rule must hold over time, or when a rule lives only in a document.
 ---
 

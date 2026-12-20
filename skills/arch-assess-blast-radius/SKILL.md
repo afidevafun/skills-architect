@@ -1,5 +1,5 @@
 ---
-name: assess-blast-radius
+name: arch-assess-blast-radius
 description: Find what a change would break before you commit to it. Use when a design touches shared state, a contract, or a dependency others rely on.
 ---
 
@@ -16,7 +16,7 @@ Answers one question before a design is committed: if this is wrong, how far doe
 ## Do not use when
 
 - The change is confined to one module with no external caller.
-- The question is whether the design is good. That is `stress-test-design`.
+- The question is whether the design is good. That is `arch-stress-test-design`.
 
 ## Steps
 

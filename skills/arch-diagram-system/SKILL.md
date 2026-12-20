@@ -1,5 +1,5 @@
 ---
-name: diagram-system
+name: arch-diagram-system
 description: Draw context, container and component diagrams as SVG. Use when someone must understand the parts and who calls whom without reading code.
 ---
 
@@ -15,7 +15,7 @@ Produces the structural pictures: what is outside the system, what it is made of
 
 ## Do not use when
 
-- The question is what happens in what order, or how data moves through a flow. That is `diagram-flow`.
+- The question is what happens in what order, or how data moves through a flow. That is `arch-diagram-flow`.
 - The content is three boxes. Write the list.
 
 ## One level per file
@@ -67,7 +67,7 @@ Write this list first. It comes from `docs/architecture/domain.md` and `docs/arc
 ## Step 2: Draw, then check the structure
 
 ```
-python3 skills/diagram-system/references/check-diagram.py \
+python3 skills/arch-diagram-system/references/check-diagram.py \
   docs/architecture/diagrams/system-container.svg --max-nodes 20
 ```
 

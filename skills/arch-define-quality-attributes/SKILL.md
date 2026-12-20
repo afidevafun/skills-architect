@@ -1,5 +1,5 @@
 ---
-name: define-quality-attributes
+name: arch-define-quality-attributes
 description: Turn quality goals into scenarios a test can check. Use when availability, latency, scale, cost, security or maintainability must be decided before design.
 ---
 
@@ -15,7 +15,7 @@ A quality goal without a number and a stimulus is a mood. This skill writes scen
 
 ## Do not use when
 
-- The goals are already written as scenarios with numbers. Read them and go to `review-architecture`.
+- The goals are already written as scenarios with numbers. Read them and go to `arch-review-architecture`.
 - The work has no quality goal beyond "it works".
 
 ## Write scenarios, not adjectives
@@ -40,7 +40,7 @@ Pick at most five. Order them, because a design that satisfies all five equally 
 | 1 | | | | |
 | 2 | | | | |
 
-The rank is a decision. It goes to `record-decision` when two goals genuinely conflict and the ranking chose one over the other.
+The rank is a decision. It goes to `arch-record-decision` when two goals genuinely conflict and the ranking chose one over the other.
 
 ## Name the trade-off points
 

@@ -1,5 +1,5 @@
 ---
-name: design-data
+name: arch-design-data
 description: Decide the schema, storage and migration with a rollback. Use when data shape, consistency or a schema change is at stake.
 ---
 
@@ -16,7 +16,7 @@ Data outlives code. This skill fixes the shape, the owner, the consistency rule 
 ## Do not use when
 
 - The change is a query optimisation with no schema change.
-- The question is which database product to buy. That is `choose-technology`.
+- The question is which database product to buy. That is `arch-choose-technology`.
 
 ## Steps
 

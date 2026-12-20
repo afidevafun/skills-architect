@@ -1,5 +1,5 @@
 ---
-name: stress-test-design
+name: arch-stress-test-design
 description: Attack a design with adversarial review before it locks. Use when a design looks settled, when it is large, or when one person's opinion is carrying it.
 ---
 
@@ -16,7 +16,7 @@ Puts the design in front of hard questions and competing shapes before it become
 ## Do not use when
 
 - The design is a small addition inside an existing boundary.
-- The question is whether it meets the quality goals. That is `review-architecture`.
+- The question is whether it meets the quality goals. That is `arch-review-architecture`.
 
 ## Steps
 

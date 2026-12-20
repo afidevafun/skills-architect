@@ -1,5 +1,5 @@
 ---
-name: design-module-boundaries
+name: arch-design-module-boundaries
 description: Decide which module may depend on which, and what crosses. Use when placing new code, splitting a package, or fixing a dependency cycle.
 ---
 
@@ -15,16 +15,16 @@ Turns domain boundaries into code boundaries: a dependency direction, a rule for
 
 ## Do not use when
 
-- The boundary is a network boundary between services. That is `design-interfaces`.
-- The question is what data is stored. That is `design-data`.
+- The boundary is a network boundary between services. That is `arch-design-interfaces`.
+- The question is what data is stored. That is `arch-design-data`.
 
 ## Steps
 
-1. **Take the boundaries from `docs/architecture/domain.md`.** If it does not exist, run `model-domain` first. Module boundaries that do not trace to a domain boundary are folders with opinions.
+1. **Take the boundaries from `docs/architecture/domain.md`.** If it does not exist, run `arch-model-domain` first. Module boundaries that do not trace to a domain boundary are folders with opinions.
 2. **Draw the allowed edges.** A short list, written as "may depend on". Everything not listed is forbidden.
 3. **Pick the layer order.** Dependencies point one way: outer knows inner, never the reverse. Domain at the center, adapters at the edge.
 4. **Decide what crosses.** A module may expose: a type, a function, an event. It may not expose its storage, its ORM entities, or its framework types.
-5. **Put the rule in a check.** A rule enforced by review is a rule that decays. See `define-fitness-functions`.
+5. **Put the rule in a check.** A rule enforced by review is a rule that decays. See `arch-define-fitness-functions`.
 6. **Name the escape hatch.** Where the rule is broken on purpose, and for how long.
 
 ## Dependency rules that hold up

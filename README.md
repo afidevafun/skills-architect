@@ -8,39 +8,39 @@ The design is only done when a file exists and a check passes on it. Every skill
 
 **Route**
 
-- `route-work`: match a request to its skill, its artifact and its proof, then write the steps down.
+- `arch-route-work`: match a request to its skill, its artifact and its proof, then write the steps down.
 
 **Frame**
 
-- `interview-constraints`: extract the hard limits and the real goal before any drawing.
-- `define-quality-attributes`: turn quality goals into ranked scenarios with numbers a check can read.
+- `arch-interview-constraints`: extract the hard limits and the real goal before any drawing.
+- `arch-define-quality-attributes`: turn quality goals into ranked scenarios with numbers a check can read.
 
 **Model**
 
-- `model-domain`: name the concepts, the invariants and the boundaries where a word changes meaning.
-- `design-module-boundaries`: fix the dependency direction, what crosses a boundary, and the check that fails when it breaks.
+- `arch-model-domain`: name the concepts, the invariants and the boundaries where a word changes meaning.
+- `arch-design-module-boundaries`: fix the dependency direction, what crosses a boundary, and the check that fails when it breaks.
 
 **Decide**
 
-- `design-interfaces`: write the contract, the failures, the breaking change rule and the versioning path.
-- `design-data`: decide the owner, the shape, the consistency level, the migration and the rollback.
-- `choose-technology`: choose with weighted criteria, a five year cost and a stated exit path.
+- `arch-design-interfaces`: write the contract, the failures, the breaking change rule and the versioning path.
+- `arch-design-data`: decide the owner, the shape, the consistency level, the migration and the rollback.
+- `arch-choose-technology`: choose with weighted criteria, a five year cost and a stated exit path.
 
 **Prove**
 
-- `stress-test-design`: attack the design with competing shapes and a judge who is not the author.
-- `assess-blast-radius`: find every system a change reaches, and the one fact that makes it safe.
-- `review-architecture`: judge the design against the scenarios, with findings that have a location and an owner.
-- `define-fitness-functions`: turn each rule into a check that fails in CI, and prove that it can fail.
+- `arch-stress-test-design`: attack the design with competing shapes and a judge who is not the author.
+- `arch-assess-blast-radius`: find every system a change reaches, and the one fact that makes it safe.
+- `arch-review-architecture`: judge the design against the scenarios, with findings that have a location and an owner.
+- `arch-define-fitness-functions`: turn each rule into a check that fails in CI, and prove that it can fail.
 
 **Draw**
 
-- `diagram-system`: context, container and component diagrams as SVG, checked by script and looked at as an image.
-- `diagram-flow`: numbered flows with their branches and failure paths, checked the same way.
+- `arch-diagram-system`: context, container and component diagrams as SVG, checked by script and looked at as an image.
+- `arch-diagram-flow`: numbered flows with their branches and failure paths, checked the same way.
 
 **Record**
 
-- `record-decision`: record the decision, the rejected options and what it now costs.
+- `arch-record-decision`: record the decision, the rejected options and what it now costs.
 
 ## Install
 
@@ -50,7 +50,7 @@ npx skills add afidevafun/skills-architect --skill '*' -g -a claude-code -a pi -
 
 Drop `-g` to install into the current project instead of the user's home. Add `--list` to see the contents without installing anything.
 
-Every skill registers as a command named after its directory: `/stress-test-design` in Claude Code and Hermes, `/skill:stress-test-design` in pi.
+Every skill registers as a command named after its directory: `/arch-stress-test-design` in Claude Code and Hermes, `/skill:arch-stress-test-design` in pi.
 
 ## What the skills produce
 
@@ -76,10 +76,10 @@ scripts/arch-check.sh      one assertion per architectural rule, run in CI
 
 Two checkers ship with the diagram skills and read the SVG as a graph, not as a picture:
 
-- `skills/diagram-system/references/check-diagram.py` checks the structure of a context, container or component diagram.
-- `skills/diagram-flow/references/check-flow.py` checks a flow for unreachable steps, decisions with one exit, missing terminals and unlabelled edges.
+- `skills/arch-diagram-system/references/check-diagram.py` checks the structure of a context, container or component diagram.
+- `skills/arch-diagram-flow/references/check-flow.py` checks a flow for unreachable steps, decisions with one exit, missing terminals and unlabelled edges.
 
-Neither one can see the render, so both skills require a PNG render and an inspection of it before the diagram counts. `skills/define-fitness-functions/references/arch-check.sh` is a working runner to copy into `scripts/arch-check.sh`.
+Neither one can see the render, so both skills require a PNG render and an inspection of it before the diagram counts. `skills/arch-define-fitness-functions/references/arch-check.sh` is a working runner to copy into `scripts/arch-check.sh`.
 
 ## Sources
 

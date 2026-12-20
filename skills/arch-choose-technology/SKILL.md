@@ -1,5 +1,5 @@
 ---
-name: choose-technology
+name: arch-choose-technology
 description: Choose a technology with criteria, cost and an exit path. Use when a framework, database, queue or vendor must be picked and defended.
 ---
 
@@ -16,7 +16,7 @@ A technology choice is a bet with a running cost. This skill puts the criteria o
 ## Do not use when
 
 - The choice is a library inside one module with no operational footprint. Decide it in code review.
-- The choice is a design shape rather than a product. That is `stress-test-design`.
+- The choice is a design shape rather than a product. That is `arch-stress-test-design`.
 
 ## Steps
 
@@ -27,7 +27,7 @@ A technology choice is a bet with a running cost. This skill puts the criteria o
 5. **Price five years.** Licence, hosting, people to run it, training, and the migration off it.
 6. **Score with evidence.** Each score cites a benchmark, a document, or a run you did. A score from vibes is a preference.
 7. **Write the exit path.** What leaving costs in months and what data leaves with you.
-8. **Decide, and record it.** The decision goes to `record-decision`.
+8. **Decide, and record it.** The decision goes to `arch-record-decision`.
 
 ## Criteria that belong on the list
 

@@ -1,5 +1,5 @@
 ---
-name: interview-constraints
+name: arch-interview-constraints
 description: Extract the hard limits and the real goal before designing. Use when the request is a wish, when scope is open, or when nobody has said what cannot change.
 ---
 

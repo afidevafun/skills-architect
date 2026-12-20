@@ -1,5 +1,5 @@
 ---
-name: record-decision
+name: arch-record-decision
 description: Record a decision with its alternatives and consequences. Use when a choice is expensive to reverse, contested, or will be asked about later.
 ---
 

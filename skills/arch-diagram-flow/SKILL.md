@@ -1,5 +1,5 @@
 ---
-name: diagram-flow
+name: arch-diagram-flow
 description: Draw a numbered flow or data path the reader can follow. Use when order, branches or the path of data must be visible, not just the parts.
 ---
 
@@ -15,7 +15,7 @@ Produces the pictures that show sequence: a request through its branches, or dat
 
 ## Do not use when
 
-- The question is what the parts are and who calls whom. That is `diagram-system`.
+- The question is what the parts are and who calls whom. That is `arch-diagram-system`.
 - The flow is three steps with no branch. Write the list.
 
 ## Pick the kind first
@@ -69,7 +69,7 @@ This table is the diagram's source. If a step cannot be written in one line, it 
 ## Step 2: Check the structure
 
 ```
-python3 skills/diagram-flow/references/check-flow.py \
+python3 skills/arch-diagram-flow/references/check-flow.py \
   docs/architecture/diagrams/flow-place-order.svg --max-steps 15
 ```
 

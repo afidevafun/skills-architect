@@ -1,5 +1,5 @@
 ---
-name: review-architecture
+name: arch-review-architecture
 description: Judge a design against its scenarios and its trade-offs. Use when an architecture must be evaluated, approved, or compared before building.
 ---
 
@@ -15,7 +15,7 @@ Judges a design against the scenarios it was written for. The output is a verdic
 
 ## Do not use when
 
-- The design is still being formed. That is `stress-test-design`.
+- The design is still being formed. That is `arch-stress-test-design`.
 - The review is of code style. That is a code review, not this.
 
 ## Steps

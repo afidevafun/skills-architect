@@ -1,5 +1,5 @@
 ---
-name: design-interfaces
+name: arch-design-interfaces
 description: Write the contract between two parts and how it changes. Use when a module, service or client must call another and the shape must outlive both.
 ---
 
@@ -15,8 +15,8 @@ A contract that two sides build against. This skill writes it, defines what coun
 
 ## Do not use when
 
-- The boundary is inside one process with no external caller. That is `design-module-boundaries`.
-- The question is what is stored. That is `design-data`.
+- The boundary is inside one process with no external caller. That is `arch-design-module-boundaries`.
+- The question is what is stored. That is `arch-design-data`.
 
 ## Steps
 
@@ -74,7 +74,7 @@ Pick one shape for every operation in the system and keep it. It carries: a stab
 | URL or media type version | Public API with unknown consumers | Two versions to run and support |
 | Consumer-driven contract test | Two teams, one repo each | Both sides run the test in CI |
 
-Name the deprecation path: how long the old shape runs, who is notified, and what signals that nobody calls it. See `record-decision` for the choice itself.
+Name the deprecation path: how long the old shape runs, who is notified, and what signals that nobody calls it. See `arch-record-decision` for the choice itself.
 
 ## Exit criteria
 
